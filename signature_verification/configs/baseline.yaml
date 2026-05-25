@@ -1,0 +1,27 @@
+# Configuration for Baseline CNN Model
+model_type: baseline
+epochs: 50
+batch_size: 32
+lr: 1.0e-4
+weight_decay: 1.0e-5
+seed: 42
+num_workers: 0
+
+# Data paths
+manifest_path: data/manifests/synthetic_manifest.csv
+image_dir: data/raw/synthetic_dataset
+
+# Scheduler and optimization
+scheduler: plateau  # 'step', 'plateau', or 'none'
+step_size: 10
+early_stopping_patience: 10
+
+# Logging and checkpointing
+checkpoint_dir: experiments/checkpoints/baseline
+tensorboard_dir: experiments/runs/baseline
+
+# Inference settings
+inference:
+  image_size: [224, 224]
+  default_threshold: 0.5
+

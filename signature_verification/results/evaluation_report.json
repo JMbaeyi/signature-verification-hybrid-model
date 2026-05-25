@@ -1,0 +1,30 @@
+{
+  "run_name": "combined",
+  "timestamp": "2026-03-31T14:04:04.246242",
+  "training": {
+    "epochs_trained": 16,
+    "best_val_loss": 0.4273,
+    "total_time_min": 22.0,
+    "batch_size": 16,
+    "lr": 0.0001,
+    "img_size": 220
+  },
+  "test_metrics": {
+    "accuracy": 0.8383,
+    "precision": 0.8262,
+    "recall": 0.8056,
+    "f1_score": 0.8158,
+    "auc": 0.9148,
+    "eer": 0.1739
+  },
+  "confusion_matrix": [
+    [
+      389,
+      61
+    ],
+    [
+      70,
+      290
+    ]
+  ]
+}

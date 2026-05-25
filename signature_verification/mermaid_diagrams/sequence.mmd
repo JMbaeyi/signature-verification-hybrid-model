@@ -1,0 +1,16 @@
+sequenceDiagram
+    participant U as User
+    participant F as Frontend (Next.js)
+    participant B as Backend API (FastAPI)
+    participant M as Inference Engine (PyTorch)
+    participant X as XAI Module (Grad-CAM)
+
+    U->>F: Upload Signature Image
+    F->>B: POST /api/verify-pair (Multipart Form)
+    B->>B: Preprocess & Standardize Image
+    B->>M: Pass Image Tensor
+    M-->>B: Return Verification Probability
+    B->>X: Request Explainability Map
+    X-->>B: Return Heatmap Overlay
+    B-->>F: JSON Response (Probability + Heatmap)
+    F-->>U: Display Dashboard Results

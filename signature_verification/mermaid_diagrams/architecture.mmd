@@ -1,0 +1,20 @@
+flowchart TD
+    A[Client User Interface] -->|Uploads Signature Image| B(FastAPI Backend Server)
+    B --> C{Image Preprocessing Module}
+    C -->|Grayscale & Binarize| D[Otsu Thresholding]
+    D -->|Crop ROI & Resize| E[Standardized 224x224 Tensor]
+    E --> F[Deep Learning Inference Engine]
+    
+    subgraph Hybrid CNN-RNN Architecture
+    F --> G[CNN Spatial Feature Extractor]
+    G --> H[LSTM Sequential Structure Analysis]
+    H --> I[Fully Connected Classifier]
+    end
+    
+    G -.-> J[Grad-CAM Hook]
+    I --> K[Final Probability Score]
+    J --> L[Heatmap Generation]
+    
+    K --> M(Response Formatter)
+    L --> M
+    M -->|JSON Verification Data| A

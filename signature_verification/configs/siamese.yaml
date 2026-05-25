@@ -1,0 +1,32 @@
+# Configuration for Siamese Network Model
+model_type: siamese
+epochs: 60
+batch_size: 32
+lr: 5.0e-5
+weight_decay: 1.0e-5
+seed: 42
+num_workers: 0
+
+# Data paths
+manifest_path: data/manifests/synthetic_manifest.csv
+image_dir: data/raw/synthetic_dataset
+
+# Scheduler and optimization
+scheduler: plateau
+step_size: 15
+early_stopping_patience: 15
+
+# Logging and checkpointing
+checkpoint_dir: experiments/checkpoints/siamese
+tensorboard_dir: experiments/runs/siamese
+
+# Siamese model specific parameters
+embedding_dim: 256
+contrastive_margin: 1.0
+dropout: 0.3
+
+# Inference settings
+inference:
+  image_size: [224, 224]
+  default_threshold: 1.0 # This is a distance threshold for siamese
+

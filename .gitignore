@@ -1,0 +1,11 @@
+# Exclude the heavy synthetic signature dataset
+signature_verification/data/SignatureSyntheticGPDSOffLineOnline10000/
+
+# Exclude local node and build caches
+node_modules/
+.next/
+.env
+
+# Exclude system clutter
+.DS_Store
+Thumbs.db

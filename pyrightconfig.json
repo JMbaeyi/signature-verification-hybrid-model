@@ -1,0 +1,7 @@
+{
+  "extraPaths": [
+    "./signature_verification/src",
+    "./signature_verification/backend",
+    "./signature_verification"
+  ]
+}

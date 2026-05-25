@@ -1,0 +1,24 @@
+flowchart TD
+    Start((Start)) --> A[User accesses Verification Dashboard]
+    A --> B[User uploads offline signature image]
+    B --> C{Is image format valid?}
+    
+    C -- Yes --> D[Transmit payload to Backend API]
+    D --> E[Convert to Grayscale]
+    E --> F[Apply Otsu Binarization]
+    F --> G[Extract Bounding Box and Resize]
+    G --> H[Pass tensor to CNN-RNN Model]
+    
+    H --> I[Calculate Authenticity Probability]
+    H --> J[Compute Grad-CAM Gradients]
+    
+    J --> K[Generate Thermal Heatmap]
+    
+    I --> L[Format JSON Response]
+    K --> L
+    
+    L --> M[Display Results and Heatmap on GUI]
+    M --> Stop((Stop))
+    
+    C -- No --> N[Display format error message to User]
+    N --> Stop

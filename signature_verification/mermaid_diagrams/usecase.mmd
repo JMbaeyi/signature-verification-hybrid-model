@@ -1,0 +1,19 @@
+flowchart LR
+    User([System User])
+    Admin([System Administrator])
+    
+    subgraph SVS [Signature Verification System]
+        U1(Upload Signature Image)
+        U2(View Verification Verdict)
+        U3(Analyze Forensic Heatmap)
+        U4(Review Verification History)
+        U5(Monitor System Performance)
+    end
+    
+    User --- U1
+    User --- U2
+    User --- U3
+    User --- U4
+    
+    Admin --- U5
+    Admin --- U4

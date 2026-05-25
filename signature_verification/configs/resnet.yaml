@@ -1,0 +1,21 @@
+# Configuration for ResNet18 Backbone Model
+model_type: resnet
+epochs: 50
+batch_size: 32
+lr: 1.0e-4
+weight_decay: 1.0e-5
+seed: 42
+num_workers: 0
+
+# Data paths
+manifest_path: data/manifests/synthetic_manifest.csv
+image_dir: data/raw/synthetic_dataset
+
+# Scheduler and optimization
+scheduler: plateau
+step_size: 10
+early_stopping_patience: 12
+
+# Logging and checkpointing
+checkpoint_dir: experiments/checkpoints/resnet
+tensorboard_dir: experiments/runs/resnet

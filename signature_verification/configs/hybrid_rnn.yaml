@@ -1,0 +1,35 @@
+# Configuration for Hybrid CNN-RNN Model (LSTM)
+model_type: hybrid_rnn
+epochs: 60
+batch_size: 32
+lr: 5.0e-5
+weight_decay: 1.0e-5
+seed: 42
+num_workers: 0
+
+# Data paths
+manifest_path: data/manifests/synthetic_manifest.csv
+image_dir: data/raw/synthetic_dataset
+
+# Scheduler and optimization
+scheduler: plateau
+step_size: 15
+early_stopping_patience: 15
+
+# Logging and checkpointing
+checkpoint_dir: experiments/checkpoints/hybrid_rnn
+tensorboard_dir: experiments/runs/hybrid_rnn
+
+# Hybrid model specific parameters
+sequence_length: 196
+hidden_dim: 256
+num_layers: 2
+rnn_type: lstm
+use_attention: true
+dropout: 0.5
+
+# Inference settings
+inference:
+  image_size: [224, 224]
+  default_threshold: 0.5
+

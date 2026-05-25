@@ -1,0 +1,8 @@
+stateDiagram-v2
+    [*] --> Raw_Image : Scanner Output
+    Raw_Image --> Grayscale_Matrix : Color Channel Reduction
+    Grayscale_Matrix --> Binarized_Matrix : Otsu Global Thresholding
+    Binarized_Matrix --> Cropped_ROI : Bounding Box Extraction
+    Cropped_ROI --> Resized_Image : Bicubic Interpolation (224x224)
+    Resized_Image --> Normalized_Tensor : Pixel Division (/255.0)
+    Normalized_Tensor --> [*] : Ready for Inference
